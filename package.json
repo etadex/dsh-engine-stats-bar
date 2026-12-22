@@ -1,0 +1,38 @@
+{
+  "name": "@local/engine-stats-bar",
+  "version": "1.0.0",
+  "description": "A thin activity line above the DSH composer: prefill, thinking, answering and tool calls of a local engine (Strata /metrics or seppia /v1/stats + /admin/requests), with token numbers and a slim bar, styled from the DSH theme tokens.",
+  "type": "module",
+  "exports": {
+    ".": "./dsh/index.js",
+    "./dsh": "./dsh/index.js",
+    "./client": "./dsh/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": ["slots", "locale"],
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "files": [
+    "dsh",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "strata",
+    "seppia",
+    "progress-bar"
+  ],
+  "license": "MIT"
+}

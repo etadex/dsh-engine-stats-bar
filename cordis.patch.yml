@@ -1,0 +1,40 @@
+# dsh bundle layer: mounts the plugin as its own row. The config keys below are
+# the plugin's own namespace: the plugin reads them in apply(ctx, config).
+# A patch row replaces the whole targeted config, so a user override in the
+# profile patch must restate every key it wants to keep (the plugin also falls
+# back to its own defaults, so restating only what changes is enough here).
+#
+# Настройки плагина (значения ниже - по умолчанию для строки):
+#   url        - адрес движка (порт из его конфига, по умолчанию 8081);
+#   admin_url  - адрес админ-слушателя seppia (--admin-port, по умолчанию 8082);
+#                используется только в режиме engine=seppia для /admin/requests;
+#   engine     - источник снимка: 'strata' (опрос /metrics) или 'seppia'
+#                (опрос /v1/stats; фаз нет, числа из last_request);
+#   key        - Bearer-ключ движка для /metrics; пусто = искать по key_ref;
+#   key_ref    - имя записи ключа в хранилище DSH (и переменная окружения);
+#   poll_ms    - период опроса /metrics;
+#   timeout_ms - потолок одного запроса к движку;
+#   stale_ms   - возраст снимка, после которого строка гаснет;
+#   numbers    - показывать ли числа токенов;
+#   show_tool  - показывать ли имя инструмента в фазе tool call;
+#   font_size  - кегль строки бара (9..48 px, масштабирует все её размеры);
+#   language   - язык фаз, подписей карточки и документации (auto/en/ru/zh).
+# Ключ намеренно не хранится в этом файле: страница плагина пишет его в
+# engine-stats-bar.settings.json рядом с пакетом (поле key), карточка
+# настроек показывает его только замаскированным.
+- insert:
+    - id: engine-stats-bar
+      name: '@local/engine-stats-bar'
+      config:
+        enabled: true
+        url: 'http://127.0.0.1:8081'
+        admin_url: 'http://127.0.0.1:8082'
+        key: ''
+        key_ref: 'SWIFT_IQ3S_API_KEY'
+        poll_ms: 1000
+        timeout_ms: 2000
+        stale_ms: 3500
+        numbers: true
+        show_tool: true
+        font_size: 13
+        language: auto
