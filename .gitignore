@@ -1,0 +1,4 @@
+engine-stats-bar.settings.json
+strata-progress.settings.json
+node_modules/
+*.bak-*
