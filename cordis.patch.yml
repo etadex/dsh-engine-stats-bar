@@ -30,7 +30,7 @@
         url: 'http://127.0.0.1:8081'
         admin_url: 'http://127.0.0.1:8082'
         key: ''
-        key_ref: 'SWIFT_IQ3S_API_KEY'
+        key_ref: 'ENGINE_API_KEY'
         poll_ms: 1000
         timeout_ms: 2000
         stale_ms: 3500
